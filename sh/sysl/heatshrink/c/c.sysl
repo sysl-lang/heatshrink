@@ -73,14 +73,18 @@ struct Decoder
 @assert(ENCODER_ALIGN <= 8, "'heatshrink_encoder' wants a stronger alignment than an array of u64 gives")
 @assert(DECODER_ALIGN <= 8, "'heatshrink_decoder' wants a stronger alignment than an array of u64 gives")
 
+// `sink` is declared with a `*const u8` input although upstream's header spells it `uint8_t *in_buf`:
+// the C only reads it (a `memcpy` source), the header merely omits the `const`, and the two
+// declarations have the same ABI.
+//
 // The encoder.
 extern "heatshrink_encoder_reset" encoder_reset(hse: *Encoder)
-extern "heatshrink_encoder_sink" encoder_sink(hse: *Encoder, in_buf: *u8, size: usize, input_size: *usize) -> int
+extern "heatshrink_encoder_sink" encoder_sink(hse: *Encoder, in_buf: *const u8, size: usize, input_size: *usize) -> int
 extern "heatshrink_encoder_poll" encoder_poll(hse: *Encoder, out_buf: *u8, out_buf_size: usize, output_size: *usize) -> int
 extern "heatshrink_encoder_finish" encoder_finish(hse: *Encoder) -> int
 
 // The decoder.
 extern "heatshrink_decoder_reset" decoder_reset(hsd: *Decoder)
-extern "heatshrink_decoder_sink" decoder_sink(hsd: *Decoder, in_buf: *u8, size: usize, input_size: *usize) -> int
+extern "heatshrink_decoder_sink" decoder_sink(hsd: *Decoder, in_buf: *const u8, size: usize, input_size: *usize) -> int
 extern "heatshrink_decoder_poll" decoder_poll(hsd: *Decoder, out_buf: *u8, out_buf_size: usize, output_size: *usize) -> int
 extern "heatshrink_decoder_finish" decoder_finish(hsd: *Decoder) -> int
