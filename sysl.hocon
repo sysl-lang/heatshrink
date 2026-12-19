@@ -11,15 +11,15 @@
 
 package {
   name    = "heatshrink"
-  version = "0.1.4"
+  version = "0.1.5"
 
-  sysl = "0.21.0"
+  sysl = "0.22.0"
 }
 
 // On a bare-metal target there is no libc, so cstd supplies the few functions the vendored C calls.
 // On a hosted target the dependency is dropped and the system libc answers.
 dependencies {
-  cstd { git = "github.com/sysl-lang/cstd", version = "0.1.14", if = "!libc" }
+  cstd { git = "github.com/sysl-lang/cstd", version = "0.1.15", if = "!libc" }
 }
 
 // **What heatshrink is compiled with is this package's decision, not a consumer's.**
